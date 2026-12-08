@@ -2,7 +2,7 @@
 set -euo pipefail
 
 : "${BEATAPI_API_KEY:?Set BEATAPI_API_KEY from https://beatapi.io/dashboard/apikeys}"
-MODEL="${BEATAPI_MODEL:-nano-banana-2.1}"
+MODEL="${BEATAPI_MODEL:-nano-banana-3}"
 
 # 1. Create generation task
 curl -sS -X POST "https://api.beatapi.io/v1/images/tasks" \

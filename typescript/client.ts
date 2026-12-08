@@ -1,18 +1,19 @@
 /**
- * Zero-dependency strictly typed TypeScript client for Nano Banana 3.0 / Nano Banana 3 via BeatAPI (nano-banana-2.1).
+ * Zero-dependency strictly typed TypeScript client for Google Nano Banana 3.0 / Nano Banana 3 via BeatAPI (nano-banana-3).
  * Works in Node.js 20+, Deno, Bun, Next.js Route Handlers, and Cloudflare Workers.
  */
 
 export interface CreateNanoBanana3Request {
   model?: string;
   prompt: string;
-  resolution?: "1K" | "2K" | "4K";
-  aspect_ratio?: "1:1" | "2:3" | "3:2" | "3:4" | "4:3" | "4:5" | "5:4" | "9:16" | "16:9" | "21:9" | "auto";
-  output_format?: 'png' | 'jpeg';
+  resolution?: '512' | '1K' | '2K' | '4K' | '8K';
+  aspect_ratio?: '1:1' | '2:3' | '3:2' | '3:4' | '4:3' | '4:5' | '5:4' | '9:16' | '16:9' | '21:9' | '1:4' | '4:1' | '1:8' | '8:1' | 'auto';
+  custom_size?: string;
+  output_format?: 'png' | 'jpeg' | 'svg';
+  background?: 'AUTO' | 'TRANSPARENT' | 'OPAQUE';
+  task?: 'UPSCALE' | 'SVG_LAYERING';
   images?: string[];
-  
-  
-  
+  mask_url?: string;
   callback_url?: string;
 }
 
@@ -41,7 +42,7 @@ export class BeatApiNanoBanana3Client {
   constructor(options: { apiKey?: string; baseUrl?: string; defaultModel?: string } = {}) {
     this.apiKey = (options.apiKey ?? process.env.BEATAPI_API_KEY ?? '').trim();
     this.baseUrl = (options.baseUrl ?? process.env.BEATAPI_BASE_URL ?? 'https://api.beatapi.io').replace(/\/+$/, '');
-    this.defaultModel = (options.defaultModel ?? process.env.BEATAPI_MODEL ?? "nano-banana-2.1").trim();
+    this.defaultModel = (options.defaultModel ?? process.env.BEATAPI_MODEL ?? 'nano-banana-3').trim();
     if (!this.apiKey) {
       throw new BeatApiError('Set BEATAPI_API_KEY from https://beatapi.io/dashboard/apikeys', 401, 'missing_api_key');
     }
@@ -85,7 +86,7 @@ export class BeatApiNanoBanana3Client {
       if (Date.now() >= deadline) {
         throw new BeatApiError(`Task ${taskId} timed out in state ${task.status}`, 408, 'poll_timeout');
       }
-      await new Promise((r) => setTimeout(r, Math.max(4, Number(task.poll_after_seconds) || 6) * 1000));
+      await new Promise((r) => setTimeout(r, Math.max(1, Number(task.poll_after_seconds) || 6) * 1000));
     }
   }
 }

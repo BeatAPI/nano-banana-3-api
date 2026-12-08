@@ -1,4 +1,4 @@
-"""Zero-dependency Python client for Nano Banana 3 via BeatAPI (nano-banana-2.1)."""
+"""Zero-dependency Python client for Nano Banana 3 via BeatAPI (nano-banana-3)."""
 from __future__ import annotations
 
 import json
@@ -11,7 +11,7 @@ import uuid
 from typing import Any, Dict
 
 BASE_URL = os.environ.get("BEATAPI_BASE_URL", "https://api.beatapi.io").rstrip("/")
-DEFAULT_MODEL = os.environ.get("BEATAPI_MODEL", "nano-banana-2.1")
+DEFAULT_MODEL = os.environ.get("BEATAPI_MODEL", "nano-banana-3")
 ENDPOINT = "/v1/images/tasks"
 
 
