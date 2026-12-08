@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "${BEATAPI_API_KEY:?Set BEATAPI_API_KEY from https://beatapi.io/dashboard/api-keys}"
+: "${BEATAPI_API_KEY:?Set BEATAPI_API_KEY from https://beatapi.io/dashboard/apikeys}"
 MODEL="${BEATAPI_MODEL:-nano-banana-2.1}"
 
 # 1. Create generation task

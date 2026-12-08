@@ -5,7 +5,7 @@ const MODEL = process.env.BEATAPI_MODEL || "nano-banana-2.1";
 const API_KEY = process.env.BEATAPI_API_KEY;
 
 if (!API_KEY) {
-  console.error('Set BEATAPI_API_KEY from https://beatapi.io/dashboard/api-keys');
+  console.error('Set BEATAPI_API_KEY from https://beatapi.io/dashboard/apikeys');
   process.exit(1);
 }
 
@@ -33,10 +33,11 @@ const taskId = created.data.id;
 console.log('Created task:', taskId);
 
 while (true) {
-  const pollRes = await fetch(`${BASE_URL}/v1/tasks/${taskId}`, {
+  const pollRes = await fetch(`${BASE_URL}/v1/tasks/${encodeURIComponent(taskId)}`, {
     headers: { Authorization: `Bearer ${API_KEY}` },
   });
   const polled = await pollRes.json();
+  if (!pollRes.ok) throw new Error(polled.error?.message || `BeatAPI HTTP ${pollRes.status}`);
   const task = polled.data;
   console.log('Status:', task.status);
   if (['succeeded', 'failed', 'canceled'].includes(task.status)) {
