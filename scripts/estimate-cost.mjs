@@ -3,22 +3,22 @@
  */
 export const PRICING = [
   {
-    "tier": "1K (nano-banana-2.1)",
+    "tier": "1K (nano-banana-2.1, live)",
     "rate": 0.016,
-    "note": "$0.016 per image"
+    "note": "$0.016 per image (up to 14 free refs)"
   },
   {
-    "tier": "2K (nano-banana-2.1)",
+    "tier": "2K (nano-banana-2.1, live)",
     "rate": 0.018,
-    "note": "$0.018 per image"
+    "note": "$0.018 per image (up to 14 free refs)"
   },
   {
-    "tier": "4K (nano-banana-2.1)",
+    "tier": "4K (nano-banana-2.1, live)",
     "rate": 0.035,
-    "note": "$0.035 per image"
+    "note": "$0.035 per image (up to 14 free refs)"
   },
   {
-    "tier": "4K (nano-banana-pro)",
+    "tier": "4K (nano-banana-pro, live)",
     "rate": 0.044,
     "note": "$0.044 per image (Pro tier)"
   }

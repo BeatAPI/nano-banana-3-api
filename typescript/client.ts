@@ -1,5 +1,5 @@
 /**
- * Zero-dependency strictly typed TypeScript client for Nano Banana 3 / Nano Banana 3.0 via BeatAPI (nano-banana-2.1).
+ * Zero-dependency strictly typed TypeScript client for Nano Banana 3.0 / Nano Banana 3 via BeatAPI (nano-banana-2.1).
  * Works in Node.js 20+, Deno, Bun, Next.js Route Handlers, and Cloudflare Workers.
  */
 
