@@ -1,4 +1,8 @@
-# Nano Banana 3 / Nano Banana 3.0 API — Python, Node.js & cURL Client + Examples (by BeatAPI)
+<p align="center">
+  <img src="assets/banner.svg" alt="Nano Banana 3 / Nano Banana 3.0 API Starter Kit by BeatAPI" width="100%" />
+</p>
+
+# Nano Banana 3 / Nano Banana 3.0 API — Python, Node.js, TypeScript & cURL Client (by BeatAPI)
 
 [![CI](https://github.com/BeatAPI/nano-banana-3-api/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/nano-banana-3-api/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/BeatAPI/nano-banana-3-api?style=flat-square&color=1258ff)](https://github.com/BeatAPI/nano-banana-3-api/releases)
@@ -18,11 +22,11 @@ Zero-dependency **Python 3**, **Node.js 20+**, and **cURL** starter kit plus a l
 
 ```mermaid
 flowchart LR
-  A["Python / Node.js / cURL App"] --> B["BeatAPI Nano Banana 3 Starter Client"]
+  A["Python / Node.js / TypeScript / cURL App"] --> B["BeatAPI Nano Banana 3 Starter Client"]
   B -->|"Optional local media"| C["POST /v1/files"]
   C -->|"Public HTTPS URL"| B
   B -->|"Idempotency-Key + model=nano-banana-2.1"| D["POST /v1/images/tasks"]
-  D -->|"task_id"| E["Poll GET /v1/tasks/{id}"]
+  D -->|"task_id"| E["Poll GET /v1/tasks/{id} or Webhook"]
   E -->|"succeeded"| F["PNG / JPEG Image URL + Usage Receipt"]
   E -->|"failed / moderated"| G["100% Automatic Refund"]
 ```
@@ -33,6 +37,8 @@ flowchart LR
 - [`examples/text_to_image.py`](examples/text_to_image.py) — Generate 1K–4K PNG/JPEG images from text.
 - [`examples/image_edit.py`](examples/image_edit.py) — Edit/composite reference images at up to 4K.
 - [`node/quickstart.mjs`](node/quickstart.mjs) & [`node/poll.mjs`](node/poll.mjs) — Zero-dependency Node.js 20+ ESM scripts.
+- [`typescript/client.ts`](typescript/client.ts) — Strictly typed zero-dependency TypeScript client for Next.js, Express, and Workers.
+- [`examples/webhook_handler.mjs`](examples/webhook_handler.mjs) — Production webhook receiver for `callback_url` async delivery.
 - [`curl/examples.sh`](curl/examples.sh) — Direct REST cURL commands with `Idempotency-Key`.
 - [`scripts/estimate-cost.mjs`](scripts/estimate-cost.mjs) — Offline USD cost estimator (no API key needed).
 
@@ -130,6 +136,22 @@ To switch models—including moving to a new release on Day 0 without touching c
 BEATAPI_MODEL=nano-banana-pro python3 examples/text_to_image.py
 ```
 
+## Production Prompt & Workflow Cookbook (Nano Banana 2.1 & Pro)
+
+Live `nano-banana-2.1` delivers **$0.016/image at 1K** and supports up to **14 simultaneous reference images**, making it ideal for e-commerce pipelines and multi-asset brand systems:
+
+### Recipe 1: 14-Reference E-Commerce Catalog Consistency
+- Pass product angles + texture swatches + moodboard shots in `images: [url1, url2, ...]`:
+  > *"Place the brushed aluminum espresso grinder from the first three reference images onto the warm oak kitchen counter from image 4, keeping the engraved logo crisp and adding soft 45-degree morning window shadows."*
+- Recommended tier: `model: "nano-banana-2.1"`, `resolution: "2K"`, `output_format: "png"` (**$0.018/image**).
+
+### Recipe 2: Typography-Heavy 4K Key Visuals (`nano-banana-pro`)
+- When rendering posters, packaging labels, or UI mockups with exact headlines, switch to `model: "nano-banana-pro"`, `resolution: "4K"` (**$0.044/image**):
+  > *"Swiss modernist exhibition poster on textured off-white cotton paper. Bold Helvetica headline reading 'AUTUMN ACOUSTICS 2026', cobalt geometric wave motif below, crisp micro-printed dates in lower left."*
+
+### Recipe 3: High-Throughput 1K Exploration → 4K Production
+- Generate 10 layout candidates at `1K` (**$0.16 total**), pick the strongest composition, and re-render or edit at `4K` (**$0.035**).
+
 ## Live Gateway Contract & Practical Notes
 
 - **Gateway Base URL:** `https://api.beatapi.io`
@@ -170,8 +192,8 @@ Yes. Live `nano-banana-2.1` supports text-to-image and multi-image editing with 
 ### 5. Do I get charged if a generation fails or hits content moderation?
 No. BeatAPI automatically refunds 100% of the task charge when a job ends in `failed` or `canceled` status, and every `POST` request includes an `Idempotency-Key` to prevent duplicate billing on network retries.
 
-### 6. Do I need to install third-party SDKs to run the Python or Node.js examples?
-No. Both the Python 3 scripts (`urllib.request`) and Node.js 20+ scripts (native `fetch`) use zero external packages, so you can clone the repo and run them immediately.
+### 6. Do I need to install third-party SDKs to run the Python, Node.js, or TypeScript examples?
+No. The Python 3 scripts (`urllib.request`), Node.js 20+ scripts (native `fetch`), and strict TypeScript client all use zero external runtime packages, so you can clone the repo and integrate immediately.
 
 ## Running Tests
 
