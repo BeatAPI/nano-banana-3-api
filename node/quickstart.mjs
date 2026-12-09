@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 
 const BASE_URL = (process.env.BEATAPI_BASE_URL || 'https://api.beatapi.io').replace(/\/+$/, '');
-const MODEL = process.env.BEATAPI_MODEL || "nano-banana-3";
+const MODEL = process.env.BEATAPI_MODEL || "nano-banana-3-beta";
 const API_KEY = process.env.BEATAPI_API_KEY;
 
 if (!API_KEY) {

@@ -1,19 +1,33 @@
 /**
- * Zero-dependency strictly typed TypeScript client for Google Nano Banana 3.0 / Nano Banana 3 via BeatAPI (nano-banana-3).
+ * Zero-dependency strictly typed TypeScript client matching BeatAPI's live NanoBanana3BetaImageRequest schema (nano-banana-3-beta).
  * Works in Node.js 20+, Deno, Bun, Next.js Route Handlers, and Cloudflare Workers.
  */
 
+export type NanoBanana3AspectRatio =
+  | '1:1' | '1:4' | '1:8' | '2:3' | '3:2' | '3:4' | '4:1' | '4:3' | '4:5' | '5:4' | '8:1' | '9:16' | '16:9' | '21:9' | 'auto';
+
 export interface CreateNanoBanana3Request {
   model?: string;
-  prompt: string;
-  resolution?: '512' | '1K' | '2K' | '4K' | '8K';
-  aspect_ratio?: '1:1' | '2:3' | '3:2' | '3:4' | '4:3' | '4:5' | '5:4' | '9:16' | '16:9' | '21:9' | '1:4' | '4:1' | '1:8' | '8:1' | 'auto';
-  custom_size?: string;
-  output_format?: 'png' | 'jpeg' | 'svg';
-  background?: 'AUTO' | 'TRANSPARENT' | 'OPAQUE';
-  task?: 'UPSCALE' | 'SVG_LAYERING';
+  /** Required except with upscale: true (send none) and layers: true (optional). */
+  prompt?: string;
+  /** 1 to 14 public HTTPS PNG/JPEG/WebP URLs. */
   images?: string[];
-  mask_url?: string;
+  /** Leave out when upscale: true. */
+  aspect_ratio?: NanoBanana3AspectRatio;
+  /** 1K ($0.025), 2K ($0.025), 4K ($0.035), 8K ($0.05). */
+  resolution?: '1K' | '2K' | '4K' | '8K';
+  /** Defaults to png (at 8K gateway defaults to jpeg; send png for PNG). */
+  output_format?: 'png' | 'jpeg';
+  /** transparent returns alpha PNG and cannot be combined with jpeg. */
+  background?: 'auto' | 'opaque' | 'transparent';
+  /** Set true with 1 image, resolution 2K|4K|8K, no prompt, no aspect_ratio. */
+  upscale?: boolean;
+  /** Set true with 1 image, optional prompt, resolution 1K|2K, output_format png. */
+  layers?: boolean;
+  /** 1 to 3 public HTTPS PDF URLs read before drawing. */
+  documents?: string[];
+  /** 1 public HTTPS MP4 or public YouTube URL watched before drawing. */
+  videos?: string[];
   callback_url?: string;
 }
 
@@ -42,7 +56,7 @@ export class BeatApiNanoBanana3Client {
   constructor(options: { apiKey?: string; baseUrl?: string; defaultModel?: string } = {}) {
     this.apiKey = (options.apiKey ?? process.env.BEATAPI_API_KEY ?? '').trim();
     this.baseUrl = (options.baseUrl ?? process.env.BEATAPI_BASE_URL ?? 'https://api.beatapi.io').replace(/\/+$/, '');
-    this.defaultModel = (options.defaultModel ?? process.env.BEATAPI_MODEL ?? 'nano-banana-3').trim();
+    this.defaultModel = (options.defaultModel ?? process.env.BEATAPI_MODEL ?? 'nano-banana-3-beta').trim();
     if (!this.apiKey) {
       throw new BeatApiError('Set BEATAPI_API_KEY from https://beatapi.io/dashboard/apikeys', 401, 'missing_api_key');
     }

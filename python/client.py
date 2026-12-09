@@ -11,7 +11,7 @@ import uuid
 from typing import Any, Dict
 
 BASE_URL = os.environ.get("BEATAPI_BASE_URL", "https://api.beatapi.io").rstrip("/")
-DEFAULT_MODEL = os.environ.get("BEATAPI_MODEL", "nano-banana-3")
+DEFAULT_MODEL = os.environ.get("BEATAPI_MODEL", "nano-banana-3-beta")
 ENDPOINT = "/v1/images/tasks"
 
 

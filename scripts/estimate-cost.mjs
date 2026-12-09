@@ -1,31 +1,26 @@
 /**
- * Zero-key BeatAPI cost estimator for Nano Banana 3 (live BeatAPI NB 2.1 + Google official NB 3 reference tiers).
+ * Zero-key BeatAPI cost estimator for live nano-banana-3-beta (26%–85% off Google official list).
  */
 export const PRICING = [
   {
-    "tier": "1K (nano-banana-2.1 live)",
-    "rate": 0.016,
-    "note": "$0.016/img on BeatAPI (vs $0.0336 Google list)"
+    "tier": "1K (nano-banana-3-beta)",
+    "rate": 0.025,
+    "note": "26% off Google list ($0.0336/img)"
   },
   {
-    "tier": "2K (nano-banana-2.1 live)",
-    "rate": 0.018,
-    "note": "$0.018/img on BeatAPI (up to 14 free refs)"
+    "tier": "2K (nano-banana-3-beta)",
+    "rate": 0.025,
+    "note": "50% off Google list ($0.0504/img)"
   },
   {
-    "tier": "4K (nano-banana-2.1 live)",
+    "tier": "4K (nano-banana-3-beta)",
     "rate": 0.035,
-    "note": "$0.035/img on BeatAPI"
+    "note": "69% off Google list ($0.1130/img)"
   },
   {
-    "tier": "1K–4K (Google NB 3 list)",
-    "rate": 0.0336,
-    "note": "Google official standard list (BeatAPI NB 3 rollout in progress)"
-  },
-  {
-    "tier": "8K (Google NB 3 list)",
-    "rate": 0.3402,
-    "note": "Google official 8K list (BeatAPI NB 3 rollout in progress)"
+    "tier": "8K (nano-banana-3-beta)",
+    "rate": 0.05,
+    "note": "85% off Google list ($0.3402/img · defaults to jpeg)"
   }
 ];
 
