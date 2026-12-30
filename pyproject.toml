@@ -5,22 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "beatapi-nano-banana-3"
 version = "0.1.0"
-description = "Nano Banana 3 API Python client via BeatAPI for image generation with one BEATAPI_API_KEY."
+description = "Nano Banana 3 API Python client and CLI for image generation, editing and task polling."
 readme = "PYPI_README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [{ name = "BeatAPI", email = "eric@beatapi.io" }]
-keywords = [
-    "beatapi",
-    "nano-banana-3",
-    "nano-banana-3-api",
-    "image-generation",
-    "ai-image-api",
-    "text-to-image",
-    "python-client",
-    "generative-ai",
-    "api-wrapper",
-]
+keywords = ["nano-banana-3", "nano-banana-3-api", "google-gemini", "image-generation", "image-editing", "transparent-png", "python-client"]
 
 [project.urls]
 Homepage = "https://beatapi.io/nano-banana-3-api"
