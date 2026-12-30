@@ -1,8 +1,10 @@
-# beatapi-nano-banana-3
+# Nano Banana 3 API Python Client
 
-Python client for the [Nano Banana 3 API](https://beatapi.io/nano-banana-3-api) on BeatAPI. Generate images through a straightforward Python wrapper backed by your existing `BEATAPI_API_KEY`.
+Nano Banana 3 is Google's image generation and editing model for 1K–8K output, transparent PNGs, raster layers and upscaling.
 
-Check request parameters and response payloads in the [Nano Banana 3 API Documentation](https://beatapi.io/docs/api-reference/image-api/nano-banana-3), test ideas from the [Nano Banana 3 Prompt Gallery](https://beatapi.io/nano-banana-3-prompts), and view current pay-as-you-go rates on [BeatAPI Pricing](https://beatapi.io/pricing).
+The Python client and CLI submit image tasks and poll for results using `BEATAPI_API_KEY`.
+
+[Nano Banana 3 API](https://beatapi.io/nano-banana-3-api) · [Nano Banana 3 image examples and prompts](https://beatapi.io/nano-banana-3-prompts) · [API pricing](https://beatapi.io/pricing) · [Nano Banana 3 API reference](https://beatapi.io/docs/api-reference/image-api/nano-banana-3)
 
 ## Installation
 
@@ -39,11 +41,14 @@ beatapi-nano-banana-3 --wait '{"prompt":"Brushed titanium headphones on wet basa
 
 1K and 2K images cost $0.025 each, 4K $0.035 and 8K $0.05.
 
-## Resources
+[Report a client issue](https://github.com/BeatAPI/nano-banana-3-api/issues)
 
-- **Model Page**: [Nano Banana 3 API](https://beatapi.io/nano-banana-3-api)
-- **Pricing**: [BeatAPI Pricing](https://beatapi.io/pricing)
-- **API Reference**: [Nano Banana 3 API Documentation](https://beatapi.io/docs/api-reference/image-api/nano-banana-3)
-- **Prompt Examples**: [Nano Banana 3 Prompt Gallery](https://beatapi.io/nano-banana-3-prompts)
-- **Repository**: [BeatAPI/nano-banana-3-api on GitHub](https://github.com/BeatAPI/nano-banana-3-api)
-- **Issues**: [BeatAPI/nano-banana-3-api issues](https://github.com/BeatAPI/nano-banana-3-api/issues)
+## Companion repositories
+
+| Repository | Use case |
+| --- | --- |
+| [nano-banana-3-api](https://github.com/BeatAPI/nano-banana-3-api) | Python client and API examples |
+| [nano-banana-3-mcp](https://github.com/BeatAPI/nano-banana-3-mcp) | MCP tools for AI assistants |
+| [n8n-nodes-nano-banana-3](https://github.com/BeatAPI/n8n-nodes-nano-banana-3) | n8n workflow automation |
+| [nano-banana-3-comfyui](https://github.com/BeatAPI/nano-banana-3-comfyui) | ComfyUI nodes and workflows |
+| [awesome-nano-banana-3-prompts](https://github.com/BeatAPI/awesome-nano-banana-3-prompts) | Prompts and credited image examples |
